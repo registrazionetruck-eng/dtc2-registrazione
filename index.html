@@ -48,6 +48,13 @@
     .langBtn{padding:12px;border:1px solid #d0d7de;border-radius:12px;background:#fff;cursor:pointer;font-size:15px;font-weight:600;text-align:left}
     .langBtn:hover{border-color:#0066ff}
     .langBtn.selected{border-color:#0066ff;box-shadow:0 0 0 3px rgba(0,102,255,.12)}
+
+    .signatureSection{margin-top:18px;padding:14px;border:1px solid #d0d7de;border-radius:12px;background:#fafbfc}
+    .signatureTitle{font-size:14px;font-weight:700;color:#222;margin-bottom:6px}
+    .signatureHelp{font-size:12px;color:#666;line-height:1.4;margin-bottom:10px}
+    .signatureCanvas{display:block;width:100%;height:180px;border:2px dashed #9aa4b2;border-radius:10px;background:#fff;touch-action:none;box-sizing:border-box}
+    .signatureActions{display:flex;justify-content:flex-end;margin-top:8px}
+    .signatureClear{padding:8px 12px;border:1px solid #d0d7de;border-radius:9px;background:#fff;color:#111;cursor:pointer;font-size:13px}
   </style>
 </head>
 
@@ -133,7 +140,17 @@
           </div>
         </div>
 
+        <div class="signatureSection">
+          <div class="signatureTitle" id="t_signature_title">Firma del driver</div>
+          <div class="signatureHelp" id="t_signature_help">Firma nel riquadro usando il dito o il mouse.</div>
+          <canvas id="signatureCanvas" class="signatureCanvas" aria-label="Firma del driver"></canvas>
+          <div class="signatureActions">
+            <button type="button" class="signatureClear" id="btnClearSignature">Cancella firma</button>
+          </div>
+        </div>
+
         <div class="error" id="errForm">Compila tutti i campi obbligatori.</div>
+        <div class="error" id="errSignature">Per continuare devi inserire la firma.</div>
 
         <button class="btn" id="btnInvia" type="submit">Invia registrazione</button>
         <button class="btnSecondary" id="btnIndietro" type="button">Indietro</button>
@@ -151,11 +168,12 @@
 
   </div>
 
+  <script src="pdf-lib.min.js"></script>
   <script>
     // =========================
     // ENDPOINTS (tuoi)
     // =========================
-    const SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxujsSXJF7elpz7TOCnmc6r843JXPtkx7do0Xi4OFokcpQU5rzdDz5f9mLK0sTe8fMl/exec";
+    const SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbytVdf5pwQP93nmzBuuh_gTGoX4Ujr6NF8ZuzPid1NeVEJfSz22Xie1_LIJhgbT1CMb/exec";
     const SLACK_WEBHOOK_URL  = "https://hooks.slack.com/triggers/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";
 
     // =========================
@@ -187,6 +205,10 @@
         tm: "Targa Motrice",
         tr: "Targa Rimorchio",
         err_form: "Compila tutti i campi obbligatori.",
+        signature_title: "Firma del driver",
+        signature_help: "Firma nel riquadro usando il dito o il mouse.",
+        signature_clear: "Cancella firma",
+        err_signature: "Per continuare devi inserire la firma.",
         btn_send: "Invia registrazione",
         btn_sending: "Invio in corso...",
 
@@ -223,6 +245,10 @@
         tm: "Tractor plate",
         tr: "Trailer plate",
         err_form: "Please fill in all required fields.",
+        signature_title: "Driver signature",
+        signature_help: "Sign inside the box using your finger or mouse.",
+        signature_clear: "Clear signature",
+        err_signature: "Please provide your signature to continue.",
         btn_send: "Submit registration",
         btn_sending: "Submitting...",
 
@@ -259,6 +285,10 @@
         tm: "Număr motrice",
         tr: "Număr remorcă",
         err_form: "Completează câmpurile obligatorii.",
+        signature_title: "Semnătura șoferului",
+        signature_help: "Semnează în chenar folosind degetul sau mouse-ul.",
+        signature_clear: "Șterge semnătura",
+        err_signature: "Pentru a continua, trebuie să semnezi.",
         btn_send: "Trimite",
         btn_sending: "Se trimite...",
 
@@ -295,6 +325,10 @@
         tm: "Tablica ciągnika",
         tr: "Tablica naczepy",
         err_form: "Uzupełnij wymagane pola.",
+        signature_title: "Podpis kierowcy",
+        signature_help: "Podpisz się w polu palcem lub myszką.",
+        signature_clear: "Wyczyść podpis",
+        err_signature: "Aby kontynuować, złóż podpis.",
         btn_send: "Wyślij",
         btn_sending: "Wysyłanie...",
 
@@ -331,6 +365,10 @@
         tm: "Targa motrice",
         tr: "Targa rimorchio",
         err_form: "Plotëso fushat e detyrueshme.",
+        signature_title: "Nënshkrimi i shoferit",
+        signature_help: "Nënshkruaj brenda kutisë me gisht ose me maus.",
+        signature_clear: "Fshi nënshkrimin",
+        err_signature: "Për të vazhduar duhet të nënshkruash.",
         btn_send: "Dërgo",
         btn_sending: "Duke dërguar...",
 
@@ -367,6 +405,10 @@
         tm: "Номер тягача",
         tr: "Номер прицепа",
         err_form: "Заполните обязательные поля.",
+        signature_title: "Подпись водителя",
+        signature_help: "Поставьте подпись в поле пальцем или мышью.",
+        signature_clear: "Очистить подпись",
+        err_signature: "Для продолжения необходимо поставить подпись.",
         btn_send: "Отправить",
         btn_sending: "Отправка...",
 
@@ -403,6 +445,10 @@
         tm: "Номер тягача",
         tr: "Номер причепа",
         err_form: "Заповніть обов’язкові поля.",
+        signature_title: "Підпис водія",
+        signature_help: "Поставте підпис у полі пальцем або мишею.",
+        signature_clear: "Очистити підпис",
+        err_signature: "Для продовження необхідно поставити підпис.",
         btn_send: "Надіслати",
         btn_sending: "Надсилання...",
 
@@ -454,6 +500,12 @@
       setText("t_vrid", t.vrid);
       setText("t_tm", t.tm);
       setText("t_tr", t.tr);
+      setText("t_signature_title", t.signature_title);
+      setText("t_signature_help", t.signature_help);
+      setText("btnClearSignature", t.signature_clear);
+
+      const errSignature = document.getElementById("errSignature");
+      if (errSignature) errSignature.textContent = t.err_signature;
 
       const btnInvia = document.getElementById("btnInvia");
       if (btnInvia && !btnInvia.disabled) btnInvia.textContent = t.btn_send;
@@ -477,6 +529,7 @@
     const errLang = document.getElementById("errLang");
     const errStep1 = document.getElementById("errStep1");
     const errForm = document.getElementById("errForm");
+    const errSignature = document.getElementById("errSignature");
 
     const presaVisione = document.getElementById("presaVisione");
     const btnStart = document.getElementById("btnStart");
@@ -484,6 +537,129 @@
     const btnBackToLang = document.getElementById("btnBackToLang");
     const btnIndietro = document.getElementById("btnIndietro");
     const btnInvia = document.getElementById("btnInvia");
+    const signatureCanvas = document.getElementById("signatureCanvas");
+    const btnClearSignature = document.getElementById("btnClearSignature");
+
+    let signatureContext = null;
+    let signatureStarted = false;
+    let signatureDrawing = false;
+
+    function initialiseSignatureCanvas() {
+      if (signatureContext && signatureCanvas.width > 0) return;
+      const ratio = Math.max(window.devicePixelRatio || 1, 1);
+      const rect = signatureCanvas.getBoundingClientRect();
+      if (!rect.width) return;
+
+      signatureCanvas.width = Math.round(rect.width * ratio);
+      signatureCanvas.height = Math.round(180 * ratio);
+      signatureContext = signatureCanvas.getContext("2d");
+      signatureContext.scale(ratio, ratio);
+      signatureContext.lineWidth = 2.4;
+      signatureContext.lineCap = "round";
+      signatureContext.lineJoin = "round";
+      signatureContext.strokeStyle = "#111";
+      signatureStarted = false;
+    }
+
+    function getTrimmedSignatureDataUrl() {
+      const sourceContext = signatureCanvas.getContext("2d");
+      const imageData = sourceContext.getImageData(
+        0,
+        0,
+        signatureCanvas.width,
+        signatureCanvas.height
+      );
+      const pixels = imageData.data;
+      let minX = signatureCanvas.width;
+      let minY = signatureCanvas.height;
+      let maxX = -1;
+      let maxY = -1;
+
+      for (let y = 0; y < signatureCanvas.height; y++) {
+        for (let x = 0; x < signatureCanvas.width; x++) {
+          const alpha = pixels[(y * signatureCanvas.width + x) * 4 + 3];
+          if (alpha > 0) {
+            minX = Math.min(minX, x);
+            minY = Math.min(minY, y);
+            maxX = Math.max(maxX, x);
+            maxY = Math.max(maxY, y);
+          }
+        }
+      }
+
+      if (maxX < minX || maxY < minY) {
+        throw new Error("Signature is empty");
+      }
+
+      const padding = 12;
+      minX = Math.max(0, minX - padding);
+      minY = Math.max(0, minY - padding);
+      maxX = Math.min(signatureCanvas.width - 1, maxX + padding);
+      maxY = Math.min(signatureCanvas.height - 1, maxY + padding);
+
+      const width = maxX - minX + 1;
+      const height = maxY - minY + 1;
+      const trimmedCanvas = document.createElement("canvas");
+      trimmedCanvas.width = width;
+      trimmedCanvas.height = height;
+      trimmedCanvas.getContext("2d").drawImage(
+        signatureCanvas,
+        minX,
+        minY,
+        width,
+        height,
+        0,
+        0,
+        width,
+        height
+      );
+
+      return trimmedCanvas.toDataURL("image/png");
+    }
+
+    function signaturePoint(event) {
+      const rect = signatureCanvas.getBoundingClientRect();
+      return {
+        x: event.clientX - rect.left,
+        y: event.clientY - rect.top
+      };
+    }
+
+    signatureCanvas.addEventListener("pointerdown", (event) => {
+      if (!signatureContext) initialiseSignatureCanvas();
+      signatureDrawing = true;
+      signatureStarted = true;
+      errSignature.style.display = "none";
+      signatureCanvas.setPointerCapture(event.pointerId);
+      const point = signaturePoint(event);
+      signatureContext.beginPath();
+      signatureContext.moveTo(point.x, point.y);
+    });
+
+    signatureCanvas.addEventListener("pointermove", (event) => {
+      if (!signatureDrawing || !signatureContext) return;
+      const point = signaturePoint(event);
+      signatureContext.lineTo(point.x, point.y);
+      signatureContext.stroke();
+    });
+
+    function stopSignature(event) {
+      if (!signatureDrawing) return;
+      signatureDrawing = false;
+      if (event && signatureCanvas.hasPointerCapture(event.pointerId)) {
+        signatureCanvas.releasePointerCapture(event.pointerId);
+      }
+    }
+
+    signatureCanvas.addEventListener("pointerup", stopSignature);
+    signatureCanvas.addEventListener("pointercancel", stopSignature);
+
+    btnClearSignature.addEventListener("click", () => {
+      if (!signatureContext) return;
+      signatureContext.clearRect(0, 0, signatureCanvas.width, signatureCanvas.height);
+      signatureStarted = false;
+      errSignature.style.display = "none";
+    });
 
     const langButtons = Array.from(document.querySelectorAll(".langBtn"));
     let lingua = "it"; // default
@@ -519,6 +695,7 @@
       if (!presaVisione.checked) { errStep1.style.display = "block"; return; }
       step1.classList.add("hidden");
       step2.classList.remove("hidden");
+      requestAnimationFrame(initialiseSignatureCanvas);
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
@@ -528,12 +705,225 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
+    function createRegistrationId() {
+      if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return window.crypto.randomUUID();
+      }
+      return "DTC2-" + Date.now() + "-" + Math.random().toString(16).slice(2);
+    }
+
+    function uint8ArrayToBase64(bytes) {
+      let binary = "";
+      const chunkSize = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+      }
+      return btoa(binary);
+    }
+
+    function latinSafe(value) {
+      return String(value || "").replace(/[^\x20-\x7E\u00C0-\u00FF]/g, "?");
+    }
+
+    function loadImage(source) {
+      return new Promise((resolve, reject) => {
+        const image = new Image();
+        image.onload = () => resolve(image);
+        image.onerror = reject;
+        image.src = source;
+      });
+    }
+
+    async function createAuditPagePng(payload, signatureDataUrl) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1224;
+      canvas.height = 1584;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#111111";
+      ctx.font = "bold 44px Arial, sans-serif";
+      ctx.fillText("DTC2 - Driver safety acknowledgement", 90, 110);
+
+      ctx.fillStyle = "#555555";
+      ctx.font = "26px Arial, sans-serif";
+      ctx.fillText("Digital registration record / Registro digitale", 90, 160);
+
+      ctx.strokeStyle = "#ffb300";
+      ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.moveTo(90, 195);
+      ctx.lineTo(1134, 195);
+      ctx.stroke();
+
+      const rows = [
+        ["Registration ID", payload.registration_id],
+        ["Document", "Trailer Dock Release - Mod. P15-02-01"],
+        ["Document version", "Rev 1.0 del 14/11/2022"],
+        ["Timestamp", payload.timestamp],
+        ["Driver", payload.nome + " " + payload.cognome],
+        ["Phone", payload.telefono],
+        ["VRID", payload.VRID],
+        ["Tractor plate", payload.targamotrice],
+        ["Trailer plate", payload.targarimorchio],
+        ["Selected language", payload.lingua],
+        ["Acknowledgement", "YES / SI"]
+      ];
+
+      let y = 265;
+      rows.forEach(([label, value]) => {
+        ctx.fillStyle = "#555555";
+        ctx.font = "bold 24px Arial, sans-serif";
+        ctx.fillText(label, 90, y);
+
+        ctx.fillStyle = "#111111";
+        ctx.font = "28px Arial, sans-serif";
+        ctx.fillText(String(value || "-"), 390, y);
+
+        ctx.strokeStyle = "#e2e5e9";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(90, y + 22);
+        ctx.lineTo(1134, y + 22);
+        ctx.stroke();
+        y += 72;
+      });
+
+      ctx.fillStyle = "#111111";
+      ctx.font = "bold 28px Arial, sans-serif";
+      ctx.fillText("Driver signature / Firma del driver", 90, 1110);
+
+      ctx.strokeStyle = "#9aa4b2";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(90, 1140, 1044, 280);
+
+      const signatureImage = await loadImage(signatureDataUrl);
+      const maxWidth = 900;
+      const maxHeight = 220;
+      const scale = Math.min(
+        maxWidth / signatureImage.width,
+        maxHeight / signatureImage.height
+      );
+      const width = signatureImage.width * scale;
+      const height = signatureImage.height * scale;
+      ctx.drawImage(
+        signatureImage,
+        90 + (1044 - width) / 2,
+        1140 + (280 - height) / 2,
+        width,
+        height
+      );
+
+      ctx.fillStyle = "#666666";
+      ctx.font = "22px Arial, sans-serif";
+      ctx.fillText(
+        "The signature is associated with the complete official two-page document.",
+        90,
+        1485
+      );
+
+      return canvas.toDataURL("image/png");
+    }
+
+    async function createSignedPdf(payload) {
+      if (!window.PDFLib) {
+        throw new Error("PDF library not loaded");
+      }
+
+      const sourceResponse = await fetch("informativa.pdf", { cache: "no-store" });
+      if (!sourceResponse.ok) {
+        throw new Error("Unable to load informativa.pdf");
+      }
+
+      const sourcePdfBytes = await sourceResponse.arrayBuffer();
+      const pdfDocument = await PDFLib.PDFDocument.load(sourcePdfBytes);
+      const pages = pdfDocument.getPages();
+
+      const signatureDataUrl = getTrimmedSignatureDataUrl();
+      const signatureBytes = await fetch(signatureDataUrl).then(response => response.arrayBuffer());
+      const signatureImage = await pdfDocument.embedPng(signatureBytes);
+
+      const selectedPageIndex = (lingua === "pl" || lingua === "ro") ? 1 : 0;
+      const selectedPage = pages[selectedPageIndex];
+
+      // Firma nel campo già presente nel documento ufficiale.
+      const signatureSize = signatureImage.scaleToFit(150, 21);
+      selectedPage.drawImage(signatureImage, {
+        x: 545 - signatureSize.width,
+        y: 112,
+        width: signatureSize.width,
+        height: signatureSize.height
+      });
+
+      const font = await pdfDocument.embedFont(PDFLib.StandardFonts.Helvetica);
+      const smallFontSize = 7.5;
+
+      // Compilazione dei campi già presenti nel documento ufficiale.
+      selectedPage.drawText(latinSafe(payload.nome + " " + payload.cognome), {
+        x: 145,
+        y: 118,
+        size: smallFontSize,
+        font
+      });
+      selectedPage.drawText(latinSafe(payload.targarimorchio), {
+        x: 430,
+        y: 91,
+        size: smallFontSize,
+        font
+      });
+      selectedPage.drawText(latinSafe(payload.targamotrice), {
+        x: 430,
+        y: 67,
+        size: smallFontSize,
+        font
+      });
+
+      const localDate = new Date(payload.timestamp);
+      selectedPage.drawText(localDate.toLocaleDateString("it-IT"), {
+        x: 95,
+        y: 43,
+        size: smallFontSize,
+        font
+      });
+      selectedPage.drawText(
+        localDate.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" }),
+        {
+          x: 430,
+          y: 43,
+          size: smallFontSize,
+          font
+        }
+      );
+
+      // Terza pagina con tutti i dati e una firma più leggibile.
+      const auditPageDataUrl = await createAuditPagePng(payload, signatureDataUrl);
+      const auditPageBytes = await fetch(auditPageDataUrl).then(response => response.arrayBuffer());
+      const auditPageImage = await pdfDocument.embedPng(auditPageBytes);
+      const auditPage = pdfDocument.addPage([612, 792]);
+      auditPage.drawImage(auditPageImage, {
+        x: 0,
+        y: 0,
+        width: 612,
+        height: 792
+      });
+
+      pdfDocument.setTitle("DTC2 Signed Safety Acknowledgement");
+      pdfDocument.setSubject("Driver safety acknowledgement");
+      pdfDocument.setCreator("DTC2 QR Intake");
+      pdfDocument.setProducer("DTC2 QR Intake");
+
+      return pdfDocument.save();
+    }
+
     // =========================
     // Submit
     // =========================
     document.getElementById("regForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       errForm.style.display = "none";
+      errSignature.style.display = "none";
 
       const nome = (document.getElementById("nome").value || "").trim();
       const cognome = (document.getElementById("cognome").value || "").trim();
@@ -552,6 +942,10 @@
         step1.classList.remove("hidden");
         return;
       }
+      if (!signatureStarted) {
+        errSignature.style.display = "block";
+        return;
+      }
 
       const t = I18N[lingua] || I18N.it;
 
@@ -560,6 +954,7 @@
 
       const payload = {
         timestamp: new Date().toISOString(),
+        registration_id: createRegistrationId(),
         nome,
         cognome,
         telefono,
@@ -571,9 +966,19 @@
       };
 
       try {
-        // A) Sheets: GET ?data= (robusto)
-        const data = encodeURIComponent(JSON.stringify(payload));
-        new Image().src = `${SHEETS_WEBAPP_URL}?data=${data}&_=${Date.now()}`;
+        // A) Crea il PDF completo e lo invia ad Apps Script.
+        const signedPdfBytes = await createSignedPdf(payload);
+        const backendPayload = {
+          ...payload,
+          pdf_base64: uint8ArrayToBase64(signedPdfBytes)
+        };
+
+        await fetch(SHEETS_WEBAPP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=UTF-8" },
+          body: JSON.stringify(backendPayload)
+        });
 
         // B) Slack: webhook workflow (non blocca UX)
         fetch(SLACK_WEBHOOK_URL, {
@@ -591,6 +996,10 @@
         // reset
         e.target.reset();
         presaVisione.checked = false;
+        if (signatureContext) {
+          signatureContext.clearRect(0, 0, signatureCanvas.width, signatureCanvas.height);
+        }
+        signatureStarted = false;
 
       } catch (err) {
         alert("Errore di invio. Verifica connessione e riprova.");
