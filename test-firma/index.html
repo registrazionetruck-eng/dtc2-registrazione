@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DTC2 – Registrazione accesso</title> 
+  <style>
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#f4f6f8;color:#111}
+    .container{max-width:560px;margin:24px auto;padding:0 14px}
+    .card{background:#fff;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.08);padding:20px}
+    .hidden{display:none}
+    .pill{display:inline-flex;gap:8px;align-items:center;font-size:12px;color:#666;background:#eef2f7;padding:6px 10px;border-radius:999px;margin-bottom:12px}
+    h1{font-size:22px;margin:0 0 6px}
+    h2{font-size:18px;margin:0 0 10px}
+    .subtitle{font-size:14px;color:#666;margin:8px 0 16px;line-height:1.45}
+    .btn{margin-top:16px;width:100%;padding:14px;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;background:#0066ff;color:#fff}
+    .btn:hover{background:#0052cc}
+    .btn:disabled{background:#9bb8ff;cursor:not-allowed}
+    .btnSecondary{margin-top:10px;width:100%;padding:12px;border:1px solid #d0d7de;border-radius:12px;font-size:15px;cursor:pointer;background:#fff;color:#111}
+    .footer{margin-top:14px;font-size:11px;color:#999;text-align:center}
+
+    label{display:block;font-size:13px;margin:14px 0 6px;color:#333;letter-spacing:.02em}
+    input{width:100%;padding:12px;border-radius:10px;border:1px solid #d0d7de;font-size:15px;box-sizing:border-box;background:#fff}
+    input:focus{border-color:#0066ff;outline:none;box-shadow:0 0 0 3px rgba(0,102,255,.12)}
+    .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media (max-width:460px){.row2{grid-template-columns:1fr}}
+
+    .pdfWrap{border:1px solid #d0d7de;border-radius:10px;overflow:hidden;background:#fff}
+    .pdfFrame{width:100%;height:62vh;border:0;display:block;background:#fff}
+    @media (max-width:460px){.pdfFrame{height:58vh}}
+    .pdfActions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .linkBtn{display:inline-block;padding:10px 12px;border:1px solid #d0d7de;border-radius:10px;text-decoration:none;color:#111;background:#fff;font-size:14px}
+
+    .checkboxRow{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px;border:1px solid #d0d7de;border-radius:10px;background:#fafbfc}
+    .checkboxRow input{margin-top:3px;width:auto}
+    .checkboxRow .small{font-size:13px;color:#333;line-height:1.35}
+
+    .hint{font-size:12px;color:#666;margin-top:10px}
+    .error{margin-top:10px;padding:10px 12px;border-radius:10px;background:#fff3f3;border:1px solid #ffc9c9;color:#8a1f1f;font-size:13px;display:none}
+
+    .successBox{border:1px solid #d0d7de;border-radius:12px;padding:16px;background:#f8fbff;margin-top:14px;line-height:1.5}
+
+    .langGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+    @media (max-width:460px){.langGrid{grid-template-columns:1fr}}
+    .langBtn{padding:12px;border:1px solid #d0d7de;border-radius:12px;background:#fff;cursor:pointer;font-size:15px;font-weight:600;text-align:left}
+    .langBtn:hover{border-color:#0066ff}
+    .langBtn.selected{border-color:#0066ff;box-shadow:0 0 0 3px rgba(0,102,255,.12)}
+
+    .signatureSection{margin-top:18px;padding:14px;border:1px solid #d0d7de;border-radius:12px;background:#fafbfc}
+    .signatureTitle{font-size:14px;font-weight:700;color:#222;margin-bottom:6px}
+    .signatureHelp{font-size:12px;color:#666;line-height:1.4;margin-bottom:10px}
+    .signatureCanvas{display:block;width:100%;height:180px;border:2px dashed #9aa4b2;border-radius:10px;background:#fff;touch-action:none;box-sizing:border-box}
+    .signatureActions{display:flex;justify-content:flex-end;margin-top:8px}
+    .signatureClear{padding:8px 12px;border:1px solid #d0d7de;border-radius:9px;background:#fff;color:#111;cursor:pointer;font-size:13px}
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- STEP 0 -->
+    <div class="card" id="step0">
+      <div class="pill">Welcome</div>
+      <h1 id="t_welcome">BENVENUTO A DTC2</h1>
+      <div class="subtitle" id="t_choose_lang">Seleziona la lingua per continuare.</div>
+
+      <div class="langGrid">
+        <button type="button" class="langBtn" data-lang="it">Italiano</button>
+        <button type="button" class="langBtn" data-lang="en">English</button>
+        <button type="button" class="langBtn" data-lang="ro">Română</button>
+        <button type="button" class="langBtn" data-lang="pl">Polski</button>
+        <button type="button" class="langBtn" data-lang="sq">Shqip</button>
+        <button type="button" class="langBtn" data-lang="ru">Русский</button>
+        <button type="button" class="langBtn" data-lang="uk">Українська</button>
+      </div>
+
+      <div class="error" id="errLang">Seleziona una lingua per continuare.</div>
+      <button class="btn" id="btnStart" type="button">Continua</button>
+      <div class="footer">DTC2 – Access Registration</div>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="card hidden" id="step1">
+      <div class="pill" id="t_step1_pill">Step 1 di 2 · Documento</div>
+      <h2 id="t_doc_title">Presa visione documento</h2>
+      <div class="subtitle" id="t_doc_sub">Leggi il documento e conferma la presa visione per continuare.</div>
+
+      <div class="pdfWrap">
+        <iframe class="pdfFrame" src="informativa.pdf#view=FitH" title="Informativa PDF"></iframe>
+      </div>
+
+      <div class="pdfActions">
+        <a class="linkBtn" href="informativa.pdf" target="_blank" rel="noopener" id="t_open_pdf">Apri PDF a schermo intero</a>
+        <a class="linkBtn" href="informativa.pdf" download id="t_download_pdf">Scarica PDF</a>
+      </div>
+
+      <div class="checkboxRow">
+        <input type="checkbox" id="presaVisione" />
+        <div class="small" id="t_ack_text">Dichiaro di aver preso visione del documento <strong>informativa.pdf</strong>.</div>
+      </div>
+
+      <div class="hint" id="t_pdf_hint">Se il PDF non si visualizza, usa “Apri PDF a schermo intero”.</div>
+      <div class="error" id="errStep1">Per continuare devi spuntare la presa visione.</div>
+
+      <button class="btn" id="btnContinua" type="button">Continua</button>
+      <button class="btnSecondary" id="btnBackToLang" type="button">Indietro</button>
+      <div class="footer" id="t_footer1">Sistema di registrazione accessi</div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="card hidden" id="step2">
+      <div class="pill" id="t_step2_pill">Step 2 di 2 · Registrazione</div>
+      <h2 id="t_form_title">Registrazione accesso</h2>
+      <div class="subtitle" id="t_form_sub">Inserisci i dati richiesti.</div>
+
+      <form id="regForm" novalidate>
+        <label id="t_nome">Nome</label>
+        <input id="nome" required />
+
+        <label id="t_cognome">Cognome</label>
+        <input id="cognome" required />
+
+        <label id="t_telefono">Telefono</label>
+        <input id="telefono" required />
+
+        <label id="t_vrid">VRID</label>
+        <input id="VRID" required />
+
+        <div class="row2">
+          <div>
+            <label id="t_tm">Targa Motrice</label>
+            <input id="targamotrice" required />
+          </div>
+          <div>
+            <label id="t_tr">Targa Rimorchio</label>
+            <input id="targarimorchio" />
+          </div>
+        </div>
+
+        <div class="signatureSection">
+          <div class="signatureTitle" id="t_signature_title">Firma del driver</div>
+          <div class="signatureHelp" id="t_signature_help">Firma nel riquadro usando il dito o il mouse.</div>
+          <canvas id="signatureCanvas" class="signatureCanvas" aria-label="Firma del driver"></canvas>
+          <div class="signatureActions">
+            <button type="button" class="signatureClear" id="btnClearSignature">Cancella firma</button>
+          </div>
+        </div>
+
+        <div class="error" id="errForm">Compila tutti i campi obbligatori.</div>
+        <div class="error" id="errSignature">Per continuare devi inserire la firma.</div>
+
+        <button class="btn" id="btnInvia" type="submit">Invia registrazione</button>
+        <button class="btnSecondary" id="btnIndietro" type="button">Indietro</button>
+        <div class="footer" id="t_footer2">Dati raccolti per finalità organizzative e di sicurezza.</div>
+      </form>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="card hidden" id="step3">
+      <div class="pill" id="t_success_pill">Completato</div>
+      <h2 id="t_success_title">La registrazione è avvenuta con successo!</h2>
+      <div class="successBox" id="t_success_text">Rimani in attesa di essere contattato da Amazon per l'ingresso.</div>
+      <div class="footer">DTC2 – Access Registration</div>
+    </div>
+
+  </div>
+
+  <script src="pdf-lib.min.js"></script>
+  <script>
+    // =========================
+    // ENDPOINTS (tuoi)
+    // =========================
+    const SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbytVdf5pwQP93nmzBuuh_gTGoX4Ujr6NF8ZuzPid1NeVEJfSz22Xie1_LIJhgbT1CMb/exec";
+    const SLACK_WEBHOOK_URL  = "https://hooks.slack.com/triggers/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";
+
+    // =========================
+    // I18N
+    // =========================
+    const I18N = {
+      it: {
+        welcome: "BENVENUTO A DTC2",
+        choose_lang: "Seleziona la lingua per continuare.",
+        step1_pill: "Step 1 di 2 · Documento",
+        doc_title: "Presa visione documento",
+        doc_sub: "Leggi il documento e conferma la presa visione per continuare.",
+        open_pdf: "Apri PDF a schermo intero",
+        download_pdf: "Scarica PDF",
+        ack_text: 'Dichiaro di aver preso visione del documento <strong>informativa.pdf</strong>.',
+        pdf_hint: "Se il PDF non si visualizza, usa “Apri PDF a schermo intero”.",
+        err_lang: "Seleziona una lingua per continuare.",
+        err_ack: "Per continuare devi spuntare la presa visione.",
+        btn_continue: "Continua",
+        btn_back: "Indietro",
+
+        step2_pill: "Step 2 di 2 · Registrazione",
+        form_title: "Registrazione accesso",
+        form_sub: "Inserisci i dati richiesti.",
+        nome: "Nome",
+        cognome: "Cognome",
+        telefono: "Telefono",
+        vrid: "VRID",
+        tm: "Targa Motrice",
+        tr: "Targa Rimorchio",
+        err_form: "Compila tutti i campi obbligatori.",
+        signature_title: "Firma del driver",
+        signature_help: "Firma nel riquadro usando il dito o il mouse.",
+        signature_clear: "Cancella firma",
+        err_signature: "Per continuare devi inserire la firma.",
+        btn_send: "Invia registrazione",
+        btn_sending: "Invio in corso...",
+
+        footer1: "Sistema di registrazione accessi",
+        footer2: "Dati raccolti per finalità organizzative e di sicurezza.",
+
+        success_pill: "Completato",
+        success_title: "La registrazione è avvenuta con successo!",
+        success_text: "Rimani in attesa di essere contattato da Amazon per l'ingresso."
+      },
+
+      en: {
+        welcome: "WELCOME TO DTC2",
+        choose_lang: "Select a language to continue.",
+        step1_pill: "Step 1 of 2 · Document",
+        doc_title: "Document acknowledgement",
+        doc_sub: "Read the document and confirm acknowledgement to continue.",
+        open_pdf: "Open PDF full screen",
+        download_pdf: "Download PDF",
+        ack_text: 'I confirm that I have read the document <strong>informativa.pdf</strong>.',
+        pdf_hint: "If the PDF does not display, use “Open PDF full screen”.",
+        err_lang: "Please select a language to continue.",
+        err_ack: "To continue, you must confirm acknowledgement.",
+        btn_continue: "Continue",
+        btn_back: "Back",
+
+        step2_pill: "Step 2 of 2 · Registration",
+        form_title: "Access registration",
+        form_sub: "Fill in the required details.",
+        nome: "First name",
+        cognome: "Last name",
+        telefono: "Phone",
+        vrid: "VRID",
+        tm: "Tractor plate",
+        tr: "Trailer plate",
+        err_form: "Please fill in all required fields.",
+        signature_title: "Driver signature",
+        signature_help: "Sign inside the box using your finger or mouse.",
+        signature_clear: "Clear signature",
+        err_signature: "Please provide your signature to continue.",
+        btn_send: "Submit registration",
+        btn_sending: "Submitting...",
+
+        footer1: "Access registration system",
+        footer2: "Data collected for organisational and security purposes.",
+
+        success_pill: "Completed",
+        success_title: "Registration completed successfully!",
+        success_text: "Please wait to be contacted by Amazon for entry instructions."
+      },
+
+      ro: {
+        welcome: "BINE AI VENIT LA DTC2",
+        choose_lang: "Selectează limba pentru a continua.",
+        step1_pill: "Pasul 1 din 2 · Document",
+        doc_title: "Confirmare document",
+        doc_sub: "Citește documentul și confirmă pentru a continua.",
+        open_pdf: "Deschide PDF",
+        download_pdf: "Descarcă PDF",
+        ack_text: 'Confirm că am citit documentul <strong>informativa.pdf</strong>.',
+        pdf_hint: "Dacă PDF-ul nu se vede, folosește „Deschide PDF”.",
+        err_lang: "Selectează o limbă pentru a continua.",
+        err_ack: "Pentru a continua trebuie să confirmi.",
+        btn_continue: "Continuă",
+        btn_back: "Înapoi",
+
+        step2_pill: "Pasul 2 din 2 · Înregistrare",
+        form_title: "Înregistrare acces",
+        form_sub: "Completează datele cerute.",
+        nome: "Nume",
+        cognome: "Prenume",
+        telefono: "Telefon",
+        vrid: "VRID",
+        tm: "Număr motrice",
+        tr: "Număr remorcă",
+        err_form: "Completează câmpurile obligatorii.",
+        signature_title: "Semnătura șoferului",
+        signature_help: "Semnează în chenar folosind degetul sau mouse-ul.",
+        signature_clear: "Șterge semnătura",
+        err_signature: "Pentru a continua, trebuie să semnezi.",
+        btn_send: "Trimite",
+        btn_sending: "Se trimite...",
+
+        footer1: "Sistem înregistrare acces",
+        footer2: "Date pentru scopuri organizatorice și de securitate.",
+
+        success_pill: "Finalizat",
+        success_title: "Înregistrare reușită!",
+        success_text: "Așteaptă să fii contactat de Amazon pentru acces."
+      },
+
+      pl: {
+        welcome: "WITAMY W DTC2",
+        choose_lang: "Wybierz język, aby kontynuować.",
+        step1_pill: "Krok 1 z 2 · Dokument",
+        doc_title: "Potwierdzenie dokumentu",
+        doc_sub: "Przeczytaj dokument i potwierdź, aby kontynuować.",
+        open_pdf: "Otwórz PDF",
+        download_pdf: "Pobierz PDF",
+        ack_text: 'Potwierdzam zapoznanie się z dokumentem <strong>informativa.pdf</strong>.',
+        pdf_hint: "Jeśli PDF się nie wyświetla, użyj „Otwórz PDF”.",
+        err_lang: "Wybierz język, aby kontynuować.",
+        err_ack: "Aby kontynuować, musisz potwierdzić.",
+        btn_continue: "Dalej",
+        btn_back: "Wstecz",
+
+        step2_pill: "Krok 2 z 2 · Rejestracja",
+        form_title: "Rejestracja wejścia",
+        form_sub: "Uzupełnij wymagane dane.",
+        nome: "Imię",
+        cognome: "Nazwisko",
+        telefono: "Telefon",
+        vrid: "VRID",
+        tm: "Tablica ciągnika",
+        tr: "Tablica naczepy",
+        err_form: "Uzupełnij wymagane pola.",
+        signature_title: "Podpis kierowcy",
+        signature_help: "Podpisz się w polu palcem lub myszką.",
+        signature_clear: "Wyczyść podpis",
+        err_signature: "Aby kontynuować, złóż podpis.",
+        btn_send: "Wyślij",
+        btn_sending: "Wysyłanie...",
+
+        footer1: "System rejestracji wejść",
+        footer2: "Dane do celów organizacyjnych i bezpieczeństwa.",
+
+        success_pill: "Zakończono",
+        success_title: "Rejestracja zakończona!",
+        success_text: "Czekaj na kontakt od Amazon w sprawie wejścia."
+      },
+
+      sq: {
+        welcome: "MIRË SE VINI NË DTC2",
+        choose_lang: "Zgjidh gjuhën për të vazhduar.",
+        step1_pill: "Hapi 1 nga 2 · Dokument",
+        doc_title: "Konfirmim dokumenti",
+        doc_sub: "Lexo dokumentin dhe konfirmo për të vazhduar.",
+        open_pdf: "Hap PDF",
+        download_pdf: "Shkarko PDF",
+        ack_text: 'Konfirmoj që kam lexuar dokumentin <strong>informativa.pdf</strong>.',
+        pdf_hint: "Nëse PDF nuk shfaqet, përdor “Hap PDF”.",
+        err_lang: "Zgjidh gjuhën për të vazhduar.",
+        err_ack: "Duhet të konfirmosh për të vazhduar.",
+        btn_continue: "Vazhdo",
+        btn_back: "Kthehu",
+
+        step2_pill: "Hapi 2 nga 2 · Regjistrim",
+        form_title: "Regjistrim hyrjeje",
+        form_sub: "Plotëso të dhënat e kërkuara.",
+        nome: "Emër",
+        cognome: "Mbiemër",
+        telefono: "Telefon",
+        vrid: "VRID",
+        tm: "Targa motrice",
+        tr: "Targa rimorchio",
+        err_form: "Plotëso fushat e detyrueshme.",
+        signature_title: "Nënshkrimi i shoferit",
+        signature_help: "Nënshkruaj brenda kutisë me gisht ose me maus.",
+        signature_clear: "Fshi nënshkrimin",
+        err_signature: "Për të vazhduar duhet të nënshkruash.",
+        btn_send: "Dërgo",
+        btn_sending: "Duke dërguar...",
+
+        footer1: "Sistem regjistrimi",
+        footer2: "Të dhëna për qëllime organizative dhe sigurie.",
+
+        success_pill: "Përfunduar",
+        success_title: "Regjistrimi u krye me sukses!",
+        success_text: "Prit të të kontaktojë Amazon për hyrjen."
+      },
+
+      ru: {
+        welcome: "ДОБРО ПОЖАЛОВАТЬ В DTC2",
+        choose_lang: "Выберите язык, чтобы продолжить.",
+        step1_pill: "Шаг 1 из 2 · Документ",
+        doc_title: "Подтверждение документа",
+        doc_sub: "Прочитайте документ и подтвердите ознакомление.",
+        open_pdf: "Открыть PDF",
+        download_pdf: "Скачать PDF",
+        ack_text: 'Подтверждаю, что ознакомился(ась) с документом <strong>informativa.pdf</strong>.',
+        pdf_hint: "Если PDF не отображается, нажмите «Открыть PDF».",
+        err_lang: "Выберите язык, чтобы продолжить.",
+        err_ack: "Чтобы продолжить, подтвердите ознакомление.",
+        btn_continue: "Продолжить",
+        btn_back: "Назад",
+
+        step2_pill: "Шаг 2 из 2 · Регистрация",
+        form_title: "Регистрация входа",
+        form_sub: "Заполните необходимые данные.",
+        nome: "Имя",
+        cognome: "Фамилия",
+        telefono: "Телефон",
+        vrid: "VRID",
+        tm: "Номер тягача",
+        tr: "Номер прицепа",
+        err_form: "Заполните обязательные поля.",
+        signature_title: "Подпись водителя",
+        signature_help: "Поставьте подпись в поле пальцем или мышью.",
+        signature_clear: "Очистить подпись",
+        err_signature: "Для продолжения необходимо поставить подпись.",
+        btn_send: "Отправить",
+        btn_sending: "Отправка...",
+
+        footer1: "Система регистрации",
+        footer2: "Данные для организационных и охранных целей.",
+
+        success_pill: "Готово",
+        success_title: "Регистрация успешно завершена!",
+        success_text: "Ожидайте, что Amazon свяжется с вами по поводу входа."
+      },
+
+      uk: {
+        welcome: "ЛАСКАВО ПРОСИМО ДО DTC2",
+        choose_lang: "Оберіть мову, щоб продовжити.",
+        step1_pill: "Крок 1 з 2 · Документ",
+        doc_title: "Підтвердження документа",
+        doc_sub: "Прочитайте документ і підтвердьте ознайомлення.",
+        open_pdf: "Відкрити PDF",
+        download_pdf: "Завантажити PDF",
+        ack_text: 'Підтверджую, що ознайомився(лась) з документом <strong>informativa.pdf</strong>.',
+        pdf_hint: "Якщо PDF не відображається, натисніть «Відкрити PDF».",
+        err_lang: "Оберіть мову, щоб продовжити.",
+        err_ack: "Щоб продовжити, підтвердьте ознайомлення.",
+        btn_continue: "Продовжити",
+        btn_back: "Назад",
+
+        step2_pill: "Крок 2 з 2 · Реєстрація",
+        form_title: "Реєстрація входу",
+        form_sub: "Заповніть необхідні дані.",
+        nome: "Імʼя",
+        cognome: "Прізвище",
+        telefono: "Телефон",
+        vrid: "VRID",
+        tm: "Номер тягача",
+        tr: "Номер причепа",
+        err_form: "Заповніть обов’язкові поля.",
+        signature_title: "Підпис водія",
+        signature_help: "Поставте підпис у полі пальцем або мишею.",
+        signature_clear: "Очистити підпис",
+        err_signature: "Для продовження необхідно поставити підпис.",
+        btn_send: "Надіслати",
+        btn_sending: "Надсилання...",
+
+        footer1: "Система реєстрації",
+        footer2: "Дані для організаційних та безпекових цілей.",
+
+        success_pill: "Готово",
+        success_title: "Реєстрацію успішно завершено!",
+        success_text: "Очікуйте, що Amazon звʼяжеться з вами щодо входу."
+      }
+    };
+
+    function applyLang(lang) {
+      const t = I18N[lang] || I18N.it;
+
+      const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      const setHtml  = (id, val) => { const el = document.getElementById(id); if (el) el.innerHTML = val; };
+
+      setText("t_welcome", t.welcome);
+      setText("t_choose_lang", t.choose_lang);
+
+      setText("t_step1_pill", t.step1_pill);
+      setText("t_doc_title", t.doc_title);
+      setText("t_doc_sub", t.doc_sub);
+      setText("t_open_pdf", t.open_pdf);
+      setText("t_download_pdf", t.download_pdf);
+      setHtml("t_ack_text", t.ack_text);
+      setText("t_pdf_hint", t.pdf_hint);
+
+      const errLang = document.getElementById("errLang");
+      const errStep1 = document.getElementById("errStep1");
+      const errForm = document.getElementById("errForm");
+      if (errLang) errLang.textContent = t.err_lang;
+      if (errStep1) errStep1.textContent = t.err_ack;
+      if (errForm) errForm.textContent = t.err_form;
+
+      setText("btnStart", t.btn_continue);
+      setText("btnContinua", t.btn_continue);
+      setText("btnBackToLang", t.btn_back);
+      setText("btnIndietro", t.btn_back);
+
+      setText("t_step2_pill", t.step2_pill);
+      setText("t_form_title", t.form_title);
+      setText("t_form_sub", t.form_sub);
+
+      setText("t_nome", t.nome);
+      setText("t_cognome", t.cognome);
+      setText("t_telefono", t.telefono);
+      setText("t_vrid", t.vrid);
+      setText("t_tm", t.tm);
+      setText("t_tr", t.tr);
+      setText("t_signature_title", t.signature_title);
+      setText("t_signature_help", t.signature_help);
+      setText("btnClearSignature", t.signature_clear);
+
+      const errSignature = document.getElementById("errSignature");
+      if (errSignature) errSignature.textContent = t.err_signature;
+
+      const btnInvia = document.getElementById("btnInvia");
+      if (btnInvia && !btnInvia.disabled) btnInvia.textContent = t.btn_send;
+
+      setText("t_footer1", t.footer1);
+      setText("t_footer2", t.footer2);
+
+      setText("t_success_pill", t.success_pill);
+      setText("t_success_title", t.success_title);
+      setText("t_success_text", t.success_text);
+    }
+
+    // =========================
+    // UI state
+    // =========================
+    const step0 = document.getElementById("step0");
+    const step1 = document.getElementById("step1");
+    const step2 = document.getElementById("step2");
+    const step3 = document.getElementById("step3");
+
+    const errLang = document.getElementById("errLang");
+    const errStep1 = document.getElementById("errStep1");
+    const errForm = document.getElementById("errForm");
+    const errSignature = document.getElementById("errSignature");
+
+    const presaVisione = document.getElementById("presaVisione");
+    const btnStart = document.getElementById("btnStart");
+    const btnContinua = document.getElementById("btnContinua");
+    const btnBackToLang = document.getElementById("btnBackToLang");
+    const btnIndietro = document.getElementById("btnIndietro");
+    const btnInvia = document.getElementById("btnInvia");
+    const signatureCanvas = document.getElementById("signatureCanvas");
+    const btnClearSignature = document.getElementById("btnClearSignature");
+
+    let signatureContext = null;
+    let signatureStarted = false;
+    let signatureDrawing = false;
+
+    function initialiseSignatureCanvas() {
+      if (signatureContext && signatureCanvas.width > 0) return;
+      const ratio = Math.max(window.devicePixelRatio || 1, 1);
+      const rect = signatureCanvas.getBoundingClientRect();
+      if (!rect.width) return;
+
+      signatureCanvas.width = Math.round(rect.width * ratio);
+      signatureCanvas.height = Math.round(180 * ratio);
+      signatureContext = signatureCanvas.getContext("2d");
+      signatureContext.scale(ratio, ratio);
+      signatureContext.lineWidth = 2.4;
+      signatureContext.lineCap = "round";
+      signatureContext.lineJoin = "round";
+      signatureContext.strokeStyle = "#111";
+      signatureStarted = false;
+    }
+
+    function getTrimmedSignatureDataUrl() {
+      const sourceContext = signatureCanvas.getContext("2d");
+      const imageData = sourceContext.getImageData(
+        0,
+        0,
+        signatureCanvas.width,
+        signatureCanvas.height
+      );
+      const pixels = imageData.data;
+      let minX = signatureCanvas.width;
+      let minY = signatureCanvas.height;
+      let maxX = -1;
+      let maxY = -1;
+
+      for (let y = 0; y < signatureCanvas.height; y++) {
+        for (let x = 0; x < signatureCanvas.width; x++) {
+          const alpha = pixels[(y * signatureCanvas.width + x) * 4 + 3];
+          if (alpha > 0) {
+            minX = Math.min(minX, x);
+            minY = Math.min(minY, y);
+            maxX = Math.max(maxX, x);
+            maxY = Math.max(maxY, y);
+          }
+        }
+      }
+
+      if (maxX < minX || maxY < minY) {
+        throw new Error("Signature is empty");
+      }
+
+      const padding = 12;
+      minX = Math.max(0, minX - padding);
+      minY = Math.max(0, minY - padding);
+      maxX = Math.min(signatureCanvas.width - 1, maxX + padding);
+      maxY = Math.min(signatureCanvas.height - 1, maxY + padding);
+
+      const width = maxX - minX + 1;
+      const height = maxY - minY + 1;
+      const trimmedCanvas = document.createElement("canvas");
+      trimmedCanvas.width = width;
+      trimmedCanvas.height = height;
+      trimmedCanvas.getContext("2d").drawImage(
+        signatureCanvas,
+        minX,
+        minY,
+        width,
+        height,
+        0,
+        0,
+        width,
+        height
+      );
+
+      return trimmedCanvas.toDataURL("image/png");
+    }
+
+    function signaturePoint(event) {
+      const rect = signatureCanvas.getBoundingClientRect();
+      return {
+        x: event.clientX - rect.left,
+        y: event.clientY - rect.top
+      };
+    }
+
+    signatureCanvas.addEventListener("pointerdown", (event) => {
+      if (!signatureContext) initialiseSignatureCanvas();
+      signatureDrawing = true;
+      signatureStarted = true;
+      errSignature.style.display = "none";
+      signatureCanvas.setPointerCapture(event.pointerId);
+      const point = signaturePoint(event);
+      signatureContext.beginPath();
+      signatureContext.moveTo(point.x, point.y);
+    });
+
+    signatureCanvas.addEventListener("pointermove", (event) => {
+      if (!signatureDrawing || !signatureContext) return;
+      const point = signaturePoint(event);
+      signatureContext.lineTo(point.x, point.y);
+      signatureContext.stroke();
+    });
+
+    function stopSignature(event) {
+      if (!signatureDrawing) return;
+      signatureDrawing = false;
+      if (event && signatureCanvas.hasPointerCapture(event.pointerId)) {
+        signatureCanvas.releasePointerCapture(event.pointerId);
+      }
+    }
+
+    signatureCanvas.addEventListener("pointerup", stopSignature);
+    signatureCanvas.addEventListener("pointercancel", stopSignature);
+
+    btnClearSignature.addEventListener("click", () => {
+      if (!signatureContext) return;
+      signatureContext.clearRect(0, 0, signatureCanvas.width, signatureCanvas.height);
+      signatureStarted = false;
+      errSignature.style.display = "none";
+    });
+
+    const langButtons = Array.from(document.querySelectorAll(".langBtn"));
+    let lingua = "it"; // default
+
+    // Applica default subito
+    applyLang(lingua);
+
+    langButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        langButtons.forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        lingua = btn.getAttribute("data-lang");
+        errLang.style.display = "none";
+        applyLang(lingua);
+      });
+    });
+
+    btnStart.addEventListener("click", () => {
+      if (!lingua) { errLang.style.display = "block"; return; }
+      step0.classList.add("hidden");
+      step1.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    btnBackToLang.addEventListener("click", () => {
+      step1.classList.add("hidden");
+      step0.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    btnContinua.addEventListener("click", () => {
+      errStep1.style.display = "none";
+      if (!presaVisione.checked) { errStep1.style.display = "block"; return; }
+      step1.classList.add("hidden");
+      step2.classList.remove("hidden");
+      requestAnimationFrame(initialiseSignatureCanvas);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    btnIndietro.addEventListener("click", () => {
+      step2.classList.add("hidden");
+      step1.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    function createRegistrationId() {
+      if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return window.crypto.randomUUID();
+      }
+      return "DTC2-" + Date.now() + "-" + Math.random().toString(16).slice(2);
+    }
+
+    function uint8ArrayToBase64(bytes) {
+      let binary = "";
+      const chunkSize = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+      }
+      return btoa(binary);
+    }
+
+    function latinSafe(value) {
+      return String(value || "").replace(/[^\x20-\x7E\u00C0-\u00FF]/g, "?");
+    }
+
+    function loadImage(source) {
+      return new Promise((resolve, reject) => {
+        const image = new Image();
+        image.onload = () => resolve(image);
+        image.onerror = reject;
+        image.src = source;
+      });
+    }
+
+    async function createAuditPagePng(payload, signatureDataUrl) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1224;
+      canvas.height = 1584;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#111111";
+      ctx.font = "bold 44px Arial, sans-serif";
+      ctx.fillText("DTC2 - Driver safety acknowledgement", 90, 110);
+
+      ctx.fillStyle = "#555555";
+      ctx.font = "26px Arial, sans-serif";
+      ctx.fillText("Digital registration record / Registro digitale", 90, 160);
+
+      ctx.strokeStyle = "#ffb300";
+      ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.moveTo(90, 195);
+      ctx.lineTo(1134, 195);
+      ctx.stroke();
+
+      const rows = [
+        ["Registration ID", payload.registration_id],
+        ["Document", "Trailer Dock Release - Mod. P15-02-01"],
+        ["Document version", "Rev 1.0 del 14/11/2022"],
+        ["Timestamp", payload.timestamp],
+        ["Driver", payload.nome + " " + payload.cognome],
+        ["Phone", payload.telefono],
+        ["VRID", payload.VRID],
+        ["Tractor plate", payload.targamotrice],
+        ["Trailer plate", payload.targarimorchio],
+        ["Selected language", payload.lingua],
+        ["Acknowledgement", "YES / SI"]
+      ];
+
+      let y = 265;
+      rows.forEach(([label, value]) => {
+        ctx.fillStyle = "#555555";
+        ctx.font = "bold 24px Arial, sans-serif";
+        ctx.fillText(label, 90, y);
+
+        ctx.fillStyle = "#111111";
+        ctx.font = "28px Arial, sans-serif";
+        ctx.fillText(String(value || "-"), 390, y);
+
+        ctx.strokeStyle = "#e2e5e9";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(90, y + 22);
+        ctx.lineTo(1134, y + 22);
+        ctx.stroke();
+        y += 72;
+      });
+
+      ctx.fillStyle = "#111111";
+      ctx.font = "bold 28px Arial, sans-serif";
+      ctx.fillText("Driver signature / Firma del driver", 90, 1110);
+
+      ctx.strokeStyle = "#9aa4b2";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(90, 1140, 1044, 280);
+
+      const signatureImage = await loadImage(signatureDataUrl);
+      const maxWidth = 900;
+      const maxHeight = 220;
+      const scale = Math.min(
+        maxWidth / signatureImage.width,
+        maxHeight / signatureImage.height
+      );
+      const width = signatureImage.width * scale;
+      const height = signatureImage.height * scale;
+      ctx.drawImage(
+        signatureImage,
+        90 + (1044 - width) / 2,
+        1140 + (280 - height) / 2,
+        width,
+        height
+      );
+
+      ctx.fillStyle = "#666666";
+      ctx.font = "22px Arial, sans-serif";
+      ctx.fillText(
+        "The signature is associated with the complete official two-page document.",
+        90,
+        1485
+      );
+
+      return canvas.toDataURL("image/png");
+    }
+
+    async function createSignedPdf(payload) {
+      if (!window.PDFLib) {
+        throw new Error("PDF library not loaded");
+      }
+
+      const sourceResponse = await fetch("informativa.pdf", { cache: "no-store" });
+      if (!sourceResponse.ok) {
+        throw new Error("Unable to load informativa.pdf");
+      }
+
+      const sourcePdfBytes = await sourceResponse.arrayBuffer();
+      const pdfDocument = await PDFLib.PDFDocument.load(sourcePdfBytes);
+      const pages = pdfDocument.getPages();
+
+      const signatureDataUrl = getTrimmedSignatureDataUrl();
+      const signatureBytes = await fetch(signatureDataUrl).then(response => response.arrayBuffer());
+      const signatureImage = await pdfDocument.embedPng(signatureBytes);
+
+      const selectedPageIndex = (lingua === "pl" || lingua === "ro") ? 1 : 0;
+      const selectedPage = pages[selectedPageIndex];
+
+      // Firma nel campo già presente nel documento ufficiale.
+      const signatureSize = signatureImage.scaleToFit(150, 21);
+      selectedPage.drawImage(signatureImage, {
+        x: 545 - signatureSize.width,
+        y: 112,
+        width: signatureSize.width,
+        height: signatureSize.height
+      });
+
+      const font = await pdfDocument.embedFont(PDFLib.StandardFonts.Helvetica);
+      const smallFontSize = 7.5;
+
+      // Compilazione dei campi già presenti nel documento ufficiale.
+      selectedPage.drawText(latinSafe(payload.nome + " " + payload.cognome), {
+        x: 145,
+        y: 118,
+        size: smallFontSize,
+        font
+      });
+      selectedPage.drawText(latinSafe(payload.targarimorchio), {
+        x: 430,
+        y: 91,
+        size: smallFontSize,
+        font
+      });
+      selectedPage.drawText(latinSafe(payload.targamotrice), {
+        x: 430,
+        y: 67,
+        size: smallFontSize,
+        font
+      });
+
+      const localDate = new Date(payload.timestamp);
+      selectedPage.drawText(localDate.toLocaleDateString("it-IT"), {
+        x: 95,
+        y: 43,
+        size: smallFontSize,
+        font
+      });
+      selectedPage.drawText(
+        localDate.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" }),
+        {
+          x: 430,
+          y: 43,
+          size: smallFontSize,
+          font
+        }
+      );
+
+      // Terza pagina con tutti i dati e una firma più leggibile.
+      const auditPageDataUrl = await createAuditPagePng(payload, signatureDataUrl);
+      const auditPageBytes = await fetch(auditPageDataUrl).then(response => response.arrayBuffer());
+      const auditPageImage = await pdfDocument.embedPng(auditPageBytes);
+      const auditPage = pdfDocument.addPage([612, 792]);
+      auditPage.drawImage(auditPageImage, {
+        x: 0,
+        y: 0,
+        width: 612,
+        height: 792
+      });
+
+      pdfDocument.setTitle("DTC2 Signed Safety Acknowledgement");
+      pdfDocument.setSubject("Driver safety acknowledgement");
+      pdfDocument.setCreator("DTC2 QR Intake");
+      pdfDocument.setProducer("DTC2 QR Intake");
+
+      return pdfDocument.save();
+    }
+
+    // =========================
+    // Submit
+    // =========================
+    document.getElementById("regForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errForm.style.display = "none";
+      errSignature.style.display = "none";
+
+      const nome = (document.getElementById("nome").value || "").trim();
+      const cognome = (document.getElementById("cognome").value || "").trim();
+      const telefono = (document.getElementById("telefono").value || "").trim();
+      const VRID = (document.getElementById("VRID").value || "").trim();
+      const targamotrice = (document.getElementById("targamotrice").value || "").trim();
+      const targarimorchioRaw = (document.getElementById("targarimorchio").value || "").trim();
+
+      if (!nome || !cognome || !telefono || !VRID || !targamotrice) {
+        errForm.style.display = "block";
+        return;
+      }
+      if (!presaVisione.checked) {
+        errStep1.style.display = "block";
+        step2.classList.add("hidden");
+        step1.classList.remove("hidden");
+        return;
+      }
+      if (!signatureStarted) {
+        errSignature.style.display = "block";
+        return;
+      }
+
+      const t = I18N[lingua] || I18N.it;
+
+      btnInvia.disabled = true;
+      btnInvia.textContent = t.btn_sending;
+
+      const payload = {
+        timestamp: new Date().toISOString(),
+        registration_id: createRegistrationId(),
+        nome,
+        cognome,
+        telefono,
+        VRID,
+        targamotrice,
+        targarimorchio: targarimorchioRaw || "-",
+        informativa: "SI",
+        lingua
+      };
+
+      try {
+        // A) Crea il PDF completo e lo invia ad Apps Script.
+        const signedPdfBytes = await createSignedPdf(payload);
+        const backendPayload = {
+          ...payload,
+          pdf_base64: uint8ArrayToBase64(signedPdfBytes)
+        };
+
+        await fetch(SHEETS_WEBAPP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=UTF-8" },
+          body: JSON.stringify(backendPayload)
+        });
+
+        // B) Slack: webhook workflow (non blocca UX)
+        fetch(SLACK_WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=UTF-8" },
+          body: JSON.stringify(payload)
+        }).catch(() => {});
+
+        // Success UI
+        step2.classList.add("hidden");
+        step3.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+        // reset
+        e.target.reset();
+        presaVisione.checked = false;
+        if (signatureContext) {
+          signatureContext.clearRect(0, 0, signatureCanvas.width, signatureCanvas.height);
+        }
+        signatureStarted = false;
+
+      } catch (err) {
+        alert("Errore di invio. Verifica connessione e riprova.");
+      } finally {
+        btnInvia.disabled = false;
+        btnInvia.textContent = t.btn_send;
+      }
+    });
+  </script>
+</body>
+</html>
+
+
